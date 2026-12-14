@@ -5,6 +5,7 @@ A production-oriented Retrieval-Augmented Generation (RAG) system that answers n
 ## Overview
 
 Users can ask plain-English questions about ZX Bank's products and policies instead of manually searching through dozens of Markdown documents. Every answer is traceable back to a specific document and section; questions the corpus can't support are refused rather than guessed at.
+**Live Demo:** [Try the ZX Bank AI Knowledge Assistant](https://zx-bank-rag-assistant-project.streamlit.app/)
 
 ## Problem Statement
 
