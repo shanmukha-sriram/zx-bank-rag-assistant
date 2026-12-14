@@ -1,6 +1,6 @@
 import json
-from pathlib import Path
 from dataclasses import dataclass
+from pathlib import Path
 
 GOLDEN_DATASET_PATH = Path("data/evaluation/golden_dataset.json")
 

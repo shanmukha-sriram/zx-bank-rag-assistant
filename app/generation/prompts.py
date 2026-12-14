@@ -48,7 +48,7 @@ def format_history(history: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def build_user_prompt(question: str, chunks: list[dict], history: list[dict] = None) -> str:
+def build_user_prompt(question: str, chunks: list[dict], history: list[dict] | None = None) -> str:
     template = (PROMPTS_DIR / "answer.txt").read_text(encoding="utf-8")
     context_str = build_context(chunks)
     history_str = format_history(history or [])

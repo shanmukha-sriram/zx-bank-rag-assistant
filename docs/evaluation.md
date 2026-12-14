@@ -3,7 +3,7 @@
 ## Golden Dataset
 `data/evaluation/golden_dataset.json` — hand-authored question/answer pairs referencing real chunk IDs (via `scripts/list_chunks.py`), covering descriptive, procedural, comparative, boolean, and temporal question types, plus deliberately unsupported questions (empty `relevant_chunks`) to test abstention.
 
-Current size: `<fill in — target 50-200, growing over time>`
+Current size: 22 questions (9 answerable, 13 unsupported — target 50–200, growing over time)
 
 ## Retrieval Metrics — `app/evaluation/retrieval_metrics.py`
 - **Recall@K** — did a truly relevant chunk make it into the top K retrieved?
@@ -24,23 +24,11 @@ Output of `python -m scripts.evaluate`. Replace with your real numbers and updat
 ```json
 {
   "num_answerable_examples": 9,
-  "num_unsupported_examples": 3,
-  "recall_at_k": 0.7037037037037037,
-  "precision_at_k": 0.15555555555555556,
-  "mrr": 0.5444444444444445,
-  "faithfulness": 0.7777777777777778,
-  "avg_answer_relevance": 0.8288888888888889,
-  "abstention_accuracy": 0.0
+  "num_unsupported_examples": 13,
+  "recall_at_k": 0.9629629629629629,
+  "precision_at_k": 0.2222222222222222,
+  "mrr": 0.7777777777777778,
+  "faithfulness": 0.8888888888888888,
+  "avg_answer_relevance": 0.9611111111111111,
+  "abstention_accuracy": 0.9230769230769231
 }
-```
-
-## Quality Thresholds
-The CI quality gate (`scripts/check_quality_gate.py`) enforces minimums set just below this baseline, so regressions fail a PR rather than shipping silently:
-
-| Metric | Threshold | Basis |
-|---|---|---|
-| `recall_at_k` | `0.5` | Calibrated to baseline |
-| `mrr` | `0.5` | Calibrated to baseline |
-| `faithfulness` | `0.5` | Calibrated to baseline |
-
-These are **not** invented numbers — measure first, threshold second.

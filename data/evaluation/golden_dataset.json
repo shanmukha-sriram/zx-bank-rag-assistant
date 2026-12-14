@@ -74,5 +74,65 @@
     "ground_truth_answer": "This cannot be answered from the available documents.",
     "relevant_documents": [],
     "relevant_chunks": []
+  },
+  {
+    "question": "What is the weather forecast for Vadodara tomorrow?",
+    "ground_truth_answer": "This cannot be answered from the available documents.",
+    "relevant_documents": [],
+    "relevant_chunks": []
+  },
+  {
+    "question": "Who won the latest IPL cricket match yesterday?",
+    "ground_truth_answer": "This cannot be answered from the available documents.",
+    "relevant_documents": [],
+    "relevant_chunks": []
+  },
+  {
+    "question": "What is the current home loan interest rate at SBI?",
+    "ground_truth_answer": "This cannot be answered from the available documents.",
+    "relevant_documents": [],
+    "relevant_chunks": []
+  },
+  {
+    "question": "How do I write a binary search function in Python?",
+    "ground_truth_answer": "This cannot be answered from the available documents.",
+    "relevant_documents": [],
+    "relevant_chunks": []
+  },
+  {
+    "question": "What is a simple recipe for paneer butter masala?",
+    "ground_truth_answer": "This cannot be answered from the available documents.",
+    "relevant_documents": [],
+    "relevant_chunks": []
+  },
+  {
+    "question": "What is the current price of Bitcoin in USD?",
+    "ground_truth_answer": "This cannot be answered from the available documents.",
+    "relevant_documents": [],
+    "relevant_chunks": []
+  },
+  {
+    "question": "How do I book a tatkal train ticket on IRCTC?",
+    "ground_truth_answer": "This cannot be answered from the available documents.",
+    "relevant_documents": [],
+    "relevant_chunks": []
+  },
+  {
+    "question": "What are the tourist visa requirements for visiting Canada?",
+    "ground_truth_answer": "This cannot be answered from the available documents.",
+    "relevant_documents": [],
+    "relevant_chunks": []
+  },
+  {
+    "question": "What is the capital city of Australia?",
+    "ground_truth_answer": "This cannot be answered from the available documents.",
+    "relevant_documents": [],
+    "relevant_chunks": []
+  },
+  {
+    "question": "Does ZX Bank offer pet grooming or veterinary insurance packages?",
+    "ground_truth_answer": "This cannot be answered from the available documents.",
+    "relevant_documents": [],
+    "relevant_chunks": []
   }
 ]

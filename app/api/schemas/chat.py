@@ -15,8 +15,9 @@
 #     citations: list[Citation]
 #     abstained: bool
 
-from pydantic import BaseModel
 from typing import Any
+
+from pydantic import BaseModel
 
 
 class ChatRequest(BaseModel):

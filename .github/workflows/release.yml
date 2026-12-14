@@ -1,0 +1,23 @@
+name: Release
+
+# Streamlit Community Cloud redeploys whatever is on the `release` branch.
+# This workflow moves `release` forward ONLY after the Tests workflow passed on main.
+on:
+  workflow_run:
+    workflows: ["Tests"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  promote:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Point the release branch at the tested commit
+        run: git push origin HEAD:refs/heads/release --force

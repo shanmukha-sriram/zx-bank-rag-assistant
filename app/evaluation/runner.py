@@ -1,10 +1,15 @@
 import json
+
 from app.evaluation.datasets import load_golden_dataset
-from app.evaluation.retrieval_metrics import recall_at_k, precision_at_k, reciprocal_rank
-from app.evaluation.generation_metrics import score_faithfulness, score_answer_relevance
+from app.evaluation.generation_metrics import score_answer_relevance, score_faithfulness
+from app.evaluation.retrieval_metrics import (
+    precision_at_k,
+    recall_at_k,
+    reciprocal_rank,
+)
+from app.rag.pipeline import DEFAULT_CANDIDATE_K, answer_question
 from app.retrieval.hybrid_retriever import hybrid_retrieve
 from app.retrieval.reranker import rerank
-from app.rag.pipeline import answer_question
 
 
 def run_evaluation(top_k: int = 5) -> dict:
@@ -16,7 +21,7 @@ def run_evaluation(top_k: int = 5) -> dict:
     faithfulness_scores, relevance_scores = [], []
 
     for ex in answerable:
-        candidates = hybrid_retrieve(ex.question, top_k=20)
+        candidates = hybrid_retrieve(ex.question, top_k=DEFAULT_CANDIDATE_K)
         reranked = rerank(ex.question, candidates, top_k=top_k)
         retrieved_ids = [c["chunk_id"] for c in reranked]
 

@@ -1,5 +1,6 @@
 import os
 from functools import lru_cache
+
 from sentence_transformers import SentenceTransformer
 
 DEFAULT_MODEL = "sentence-transformers/all-MiniLM-L6-v2"

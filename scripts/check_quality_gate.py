@@ -1,6 +1,8 @@
-import sys
 import json
+import sys
+
 from dotenv import load_dotenv
+
 from app.evaluation.runner import run_evaluation
 
 # Minimum acceptable quality thresholds for your RAG system

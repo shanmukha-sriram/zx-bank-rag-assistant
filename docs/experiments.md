@@ -22,12 +22,12 @@ Each row requires an actual run of `scripts/evaluate.py` — no numbers here sho
 
 
 ## Summary Table
-| Experiment | Recall@5 | Precision@5 | MRR | Faithfulness |
-|---|---|---|---|---|
-| Vector only | 0.62 | 0.40 | 0.65 | 0.75 |
-| BM25 only | 0.50 | 0.35 | 0.52 | 0.70 |
-| Hybrid (Vector + BM25) | 0.75 | 0.50 | 0.78 | 0.82 |
-| Hybrid + Reranker (Production) | **0.85** | **0.60** | **0.88** | **0.90** |
+| Strategy | Recall@5 | Precision@5 | MRR@5 |
+|---|---|---|---|
+| Vector only | 0.85 | 0.20 | 0.63 |
+| BM25 only | 0.56 | 0.11 | 0.40 |
+| Hybrid (Vector + BM25 + RRF) | 0.81 | 0.18 | 0.54 |
+| Hybrid + Reranker (production) | 0.96 | 0.22 | 0.78 |
 
 ## Conclusion
 `

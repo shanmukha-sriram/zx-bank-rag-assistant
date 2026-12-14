@@ -1,6 +1,6 @@
-from app.retrieval.vector_retriever import retrieve as vector_retrieve
 from app.retrieval.bm25_retriever import retrieve_bm25
 from app.retrieval.fusion import reciprocal_rank_fusion
+from app.retrieval.vector_retriever import retrieve as vector_retrieve
 
 
 def hybrid_retrieve(query: str, top_k: int = 20) -> list[dict]:

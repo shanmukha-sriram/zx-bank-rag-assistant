@@ -15,6 +15,7 @@
 #     )
 
 from fastapi import APIRouter
+
 from app.api.schemas.chat import ChatRequest, ChatResponse, Citation
 from app.rag.pipeline import answer_question
 

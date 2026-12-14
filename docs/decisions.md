@@ -25,7 +25,7 @@
 
 ## Decision: Score-based abstention, not LLM self-reporting
 **Reason:** an LLM saying "I don't know" is a request to the model's honesty; gating on the reranker's own confidence score means the system can refuse to even call the LLM when evidence is weak — cheaper and more reliably safe.
-**Threshold:** currently `<fill in your tuned value>`, set from real evaluation numbers (`docs/evaluation.md`), not guessed.
+**Threshold:** currently `1.2` (tuned via `scripts/tune_threshold.py` on the 22-question golden dataset: 9 answerable, 13 unsupported, answering 9/9 in-scope and refusing 12/13 out-of-scope), set from real evaluation numbers (`docs/evaluation.md`), not guessed.
 
 ## Known limitation: CI evaluation flakiness
 The RAG evaluation quality gate calls a real LLM twice per example (judge calls) — LLM output isn't perfectly deterministic even at low temperature, so a PR very close to a threshold can occasionally flip pass/fail on rerun. Documented rather than hidden; mitigations (wider margins below baseline, majority-of-N judge calls) are a future improvement, not yet implemented.

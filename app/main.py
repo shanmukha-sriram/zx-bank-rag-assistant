@@ -1,9 +1,11 @@
 from dotenv import load_dotenv
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
+from app.api.routes import chat, health
+from app.core.exceptions import EmptyQueryError, RAGError
 from app.core.logging import configure_logging
-from app.api.routes import health, chat
 
 # 1. Load environment variables first
 load_dotenv()
@@ -26,3 +28,13 @@ app.add_middleware(
 # 4. Include application routers
 app.include_router(health.router)
 app.include_router(chat.router)
+
+
+@app.exception_handler(EmptyQueryError)
+async def empty_query_handler(request: Request, exc: EmptyQueryError):
+    return JSONResponse(status_code=400, content={"detail": str(exc)})
+
+
+@app.exception_handler(RAGError)
+async def rag_error_handler(request: Request, exc: RAGError):
+    return JSONResponse(status_code=502, content={"detail": str(exc)})

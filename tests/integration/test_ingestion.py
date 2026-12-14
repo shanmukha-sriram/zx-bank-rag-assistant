@@ -1,8 +1,9 @@
 from pathlib import Path
-from app.ingestion.loader import load_markdown_documents
-from app.ingestion.cleaner import clean_text
-from app.ingestion.parser import parse_sections
+
 from app.ingestion.chunker import chunk_document
+from app.ingestion.cleaner import clean_text
+from app.ingestion.loader import load_markdown_documents
+from app.ingestion.parser import parse_sections
 
 
 def test_full_ingestion_pipeline(tmp_path: Path):

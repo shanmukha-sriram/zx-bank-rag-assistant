@@ -1,7 +1,8 @@
 import sys
+
 from dotenv import load_dotenv
 
-from app.core.exceptions import RAGException
+from app.core.exceptions import RAGError
 from app.rag.pipeline import answer_question
 
 
@@ -13,7 +14,7 @@ def main():
 
     try:
         result = answer_question(sys.argv[1])
-    except RAGException as e:
+    except RAGError as e:
         print(f"\nError: {e}")
         return
 

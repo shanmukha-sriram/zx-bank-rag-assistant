@@ -1,6 +1,8 @@
 import re
 from functools import lru_cache
+
 from rank_bm25 import BM25Okapi
+
 from app.vectorstore.chroma import get_collection
 
 STOPWORDS = {
